@@ -4,7 +4,7 @@ When the Roary paper came out and reported differences between the size of the c
 
 Without knowing which version of USEARCH was used, it's hard to reproduce these results. Also, LS-BSR has changed substantially since this test. However, I can test the most recent implementation of LS-BSR to see if this is reproducible. I received the 12 simulated genomes in the Roary paper.  The following tests were performed with the following software versions:
 
-USEARCH: v10.0.240_i86osx32
+USEARCH: v10.0.240_i86osx32\n
 BLAT: v.36x2
 VSEARCH: v2.5.0_macos_x86_64
 CD-HIT: v4.6
