@@ -13,7 +13,7 @@ Prodigal: V2.6.3
 
 I ran LS-BSR using all 3 clustering methods in conjunction with BLAT and TBLASTN. In all cases, the results were better than what was presented in the Roary paper, although the numbers didn't match exactly.
 
-Will add image here:
+[[images/BSR.png]]
 
 I also ran Roary (v 3.XX) with the following parameters:
 roary -o roary_out -f . -cd 100 gffs/*gff -p 4
