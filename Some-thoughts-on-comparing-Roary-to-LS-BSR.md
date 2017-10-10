@@ -4,11 +4,16 @@ When the Roary paper came out and reported differences between the size of the c
 
 Without knowing which version of USEARCH was used, it's hard to reproduce these results. Also, LS-BSR has changed substantially since this test. However, I can test the most recent implementation of LS-BSR to see if this is reproducible. I received the 12 simulated genomes in the Roary paper.  The following tests were performed with the following software versions:
 
-USEARCH: v10.0.240_i86osx32\n
+USEARCH: v10.0.240_i86osx32
+
 BLAT: v.36x2
+
 VSEARCH: v2.5.0_macos_x86_64
+
 CD-HIT: v4.6
+
 BLAST+: 2.5.0+
+
 Prodigal: V2.6.3
 
 I ran LS-BSR using all 3 clustering methods in conjunction with BLAT and TBLASTN. In all cases, the results were better than what was presented in the Roary paper, although the numbers didn't match exactly.
