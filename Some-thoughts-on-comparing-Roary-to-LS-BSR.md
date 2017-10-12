@@ -28,9 +28,9 @@ Roary: 0m15.800s
 
 In general, we found 1 extra gene compared to Roary. A comparison of this gene demonstrated......
 
-2. **LS-BSR is significantly slower than Roary***. Figure X shows that LS-BSR is significantly slower than Roary. If used with TBLASTN, this wouldn't be surprising to me. However, this may not have been an apples to apples comparison, as Roary exclusively uses nucleotide sequences. Another difference is that LS-BSR uses FASTA files and Roary uses GFF files. We predict coding regions with Prodigal, so that step is part of the pipeline and should be part of the comparison. Running Prokka on genomes described in the Roary paper (see below) took between 5-12 minutes per genome to annotate. Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop.
+2. **LS-BSR is significantly slower than Roary***. Figure X shows that LS-BSR is significantly slower than Roary. If used with TBLASTN, this wouldn't be surprising to me. However, this may not have been an apples to apples comparison, as Roary exclusively uses nucleotide sequences. Another difference is that LS-BSR uses FASTA files and Roary uses GFF files. We predict coding regions with Prodigal, so that step is part of the pipeline and should be part of the comparison. Running Prokka on genomes described in the Roary paper (see below) took between 5-12 minutes per genome to annotate (average was XXX). Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop.
 
-As a direct comparison, we downloaded SRA data from the study described in the Roary paper (XXX). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes. I ran these through LS-BSR with the following command:
+As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes. I ran these through LS-BSR with the following command:
 
       time ls_bsr.py -d fasta_files -b blat -c usearch -p 8 -x bsr_results
 real	14m45.806s  
@@ -48,7 +48,17 @@ real	12m3.947s
 user	20m25.183s  
 sys	2m15.665s  
 
-**An analysis against a larger set of genomes**
+Pan-genome size = 5813
+Core-genome size = 4442  
+
+The pan-genome was much larger with LS-BSR than with Roary, although the number of core genes was comparable.
+
+**An analysis against a larger set of genomes**  
+To test the ability to process a larger number of genomes, we downloaded all E. coli genome assemblies and filtered those out that failed several internal quality filters, leaving us with 4279 genomes. First they were processed with LS-BSR with the following command:  
+
+          time ls_bsr.py -d ../clean -b blat -c usearch -p 8 -x clean_ecoli  
+
+
 
 
 
