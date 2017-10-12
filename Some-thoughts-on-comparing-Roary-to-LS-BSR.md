@@ -23,11 +23,11 @@ I ran LS-BSR using all 3 clustering methods in conjunction with BLAT and TBLASTN
 I also ran Roary (v 3.11.0) with the following parameters:
 roary -o roary_out -f . -cd 100 gffs/*gff -p 4
 
-The time comparisons between pipelines were similar:
+The time comparisons between pipelines showed that Roary did run faster:
 
-LS-BSR: 0m27.572s
+LS-BSR: 0m24.873s
 
-Roary: 0m26.742s
+Roary: 0m15.800s
 
 In general, we found 1 extra gene compared to Roary. A comparison of this gene demonstrated......
 
@@ -37,8 +37,11 @@ As a direct comparison, we downloaded SRA data from the study described in the R
 
 time ls_bsr.py -d fasta_files -b blat -c usearch -p 8 -x bsr_results
 real	14m45.806s
+
 user	60m36.959s
+
 sys	1m55.501s
+
 
 Pan-genome size = 10565
 Core-genome size = 4569
