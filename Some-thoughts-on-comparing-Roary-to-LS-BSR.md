@@ -15,17 +15,16 @@ I ran LS-BSR using all 3 clustering methods in conjunction with BLAT and TBLASTN
 
 [[images/BSR.png]]
 
-I also ran Roary (v 3.11.0) with the following parameters:
-roary -o roary_out -f . -cd 100 gffs/*gff -p 4
+I also ran Roary (v 3.11.0) with the following parameters:  
+     roary -o roary_out -f . -cd 100 gffs/*gff -p 4
 
 For time comparisons, LS-BSR was run the following way:  
-ls_bsr.py -d genomes_for_BSR/ -b blat -p 4 -c usearch -x lsbsr  
+     ls_bsr.py -d genomes_for_BSR/ -b blat -p 4 -c usearch -x lsbsr  
 
 The time comparisons between pipelines showed that Roary did run faster:
 
-LS-BSR: 0m24.873s
-
-Roary: 0m15.800s
+LS-BSR: 0m24.873s  
+Roary: 0m15.800s  
 
 In general, we found 1 extra gene compared to Roary. A comparison of this gene demonstrated......
 
@@ -33,7 +32,7 @@ In general, we found 1 extra gene compared to Roary. A comparison of this gene d
 
 As a direct comparison, we downloaded SRA data from the study described in the Roary paper (XXX). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes. I ran these through LS-BSR with the following command:
 
-time ls_bsr.py -d fasta_files -b blat -c usearch -p 8 -x bsr_results
+      time ls_bsr.py -d fasta_files -b blat -c usearch -p 8 -x bsr_results
 real	14m45.806s
 
 user	60m36.959s  
