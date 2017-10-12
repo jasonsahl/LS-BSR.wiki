@@ -20,11 +20,13 @@ I ran LS-BSR using all 3 clustering methods in conjunction with BLAT and TBLASTN
 
 [[images/BSR.png]]
 
-I also ran Roary (v 3.XX) with the following parameters:
+I also ran Roary (v 3.11.0) with the following parameters:
 roary -o roary_out -f . -cd 100 gffs/*gff -p 4
 
 The time comparisons between pipelines were similar:
+
 LS-BSR: 0m27.572s
+
 Roary: 0m26.742s
 
 In general, we found 1 extra gene compared to Roary. A comparison of this gene demonstrated......
