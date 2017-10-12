@@ -44,7 +44,9 @@ I then ran Roary with the following command:
 
       time roary -o roary_out -f . -cd 100 gffs/*gff -p 8  
 
-
+real	12m3.947s  
+user	20m25.183s  
+sys	2m15.665s  
 
 **An analysis against a larger set of genomes**
 
