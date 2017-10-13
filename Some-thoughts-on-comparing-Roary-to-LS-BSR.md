@@ -58,6 +58,14 @@ To test the ability to process a larger number of genomes, we downloaded all E. 
 
           time ls_bsr.py -d ../clean -b blat -c usearch -p 8 -x clean_ecoli  
 
+real    1108m37.443s  
+user    4813m54.304s  
+sys     142m45.962s  
+
+**Conclusion**  
+
+
+
 
 
 
