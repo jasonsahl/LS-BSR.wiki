@@ -30,7 +30,7 @@ In general, we found 1 extra gene compared to Roary. A comparison of this gene d
 
 As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes. I ran these through LS-BSR with the following command:
 
-      time ls_bsr.py -d fasta_files -b blat -c usearch -p 8 -x bsr_results
+`time ls_bsr.py -d fasta_files -b blat -c usearch -p 8 -x bsr_results`  
 real	14m45.806s  
 user	60m36.959s  
 sys	1m55.501s  
@@ -40,7 +40,7 @@ Core-genome size = 4569
 
 I then ran Roary with the following command:
 
-      time roary -o roary_out -f . -cd 100 gffs/*gff -p 8  
+`time roary -o roary_out -f . -cd 100 gffs/*gff -p 8`  
 
 real	12m3.947s  
 user	20m25.183s  
@@ -53,8 +53,7 @@ The pan-genome was much larger with LS-BSR than with Roary, although the number 
 
 **An analysis against a larger set of genomes**  
 To test the ability to process a larger number of genomes, we downloaded all E. coli genome assemblies and filtered those out that failed several internal quality filters, leaving us with 4279 genomes. First they were processed with LS-BSR with the following command:  
-
-          time ls_bsr.py -d ../clean -b blat -c usearch -p 8 -x clean_ecoli  
+`time ls_bsr.py -d ../clean -b blat -c usearch -p 8 -x clean_ecoli`   
 
 real    1108m37.443s  
 user    4813m54.304s  
