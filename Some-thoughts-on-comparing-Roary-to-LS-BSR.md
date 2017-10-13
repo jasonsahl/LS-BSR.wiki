@@ -1,8 +1,8 @@
 When the Roary paper came out and reported differences between the size of the core genome between methods, I didn't think too much about it, as you will often see differences between methods on different datasets. However, I just reviewed a paper that made a blanket statement that Roary is more accurate than LS-BSR. This made me revisit the Roary paper and see how people may be coming to this conclusion. **The purpose of this re-analysis is not in direct rebuttal to the results presented in the Roary paper, but is more of an update using recent versions of both software packages**.
 
-1. **LS-BSR overclusters sequences**. In Table 1, the results clearly show that the USEARCH method in LS-BSR seems to overcluster simulated genome datasets.
+1. **LS-BSR overclusters sequences**. In Table 1 of the Roary manuscript, the results clearly show that the USEARCH method in LS-BSR seems to overcluster simulated genome datasets.  
 
-Without knowing which version of USEARCH was used, it's hard to reproduce these results. Also, LS-BSR has changed substantially since this test. However, I can test the most recent implementation of LS-BSR to see if this is reproducible. I received the 12 simulated genomes in the Roary paper.  The following tests were performed with the following software versions:
+Without knowing which version of USEARCH was used, it's hard to reproduce these results. Also, LS-BSR has changed substantially since this test. However, I can test the most recent implementation of LS-BSR to see if this is reproducible. I received the 12 simulated genomes in the Roary paper.  The following tests were performed with the following software versions:  
 
 USEARCH: v10.0.240_i86osx32  
 BLAT: v.36x2  
@@ -19,14 +19,17 @@ I also ran Roary (v 3.11.0) with the following parameters:
 `roary -o roary_out -f . -cd 100 gffs/*gff -p 4`  
 For time comparisons, LS-BSR was run the following way:  
 `ls_bsr.py -d genomes_for_BSR/ -b blat -p 4 -c usearch -x lsbsr`    
-The time comparisons between pipelines showed that Roary did run faster:
+The time comparisons between pipelines showed that Roary did run faster:  
 
 LS-BSR: 0m24.873s  
 Roary: 0m15.800s  
 
-In general, we found 1 extra gene compared to Roary. A comparison of this gene demonstrated......
+In general, LS-BSR found 1 extra gene compared to Roary. A comparison of this gene demonstrated......
 
-2. **LS-BSR is significantly slower than Roary***. Figure X shows that LS-BSR is significantly slower than Roary. If used with TBLASTN, this wouldn't be surprising to me. However, this may not have been an apples to apples comparison, as Roary exclusively uses nucleotide sequences. Another difference is that LS-BSR uses FASTA files and Roary uses GFF files. We predict coding regions with Prodigal, so that step is part of the pipeline and should be part of the comparison. Running Prokka on genomes described in the Roary paper (see below) took between 5-12 minutes per genome to annotate (average was 7.2m). Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop. Total system time to run all annotations was 1423 minutes.
+**Thoughts on issue 1**  
+Differences were observed in LS-BSR using different clustering methods and aligners, although the extent of the issue using updated clustering methods and LS-BSR source code has resulted in improved results
+
+2. **LS-BSR is significantly slower than Roary***. Table 2 shows that LS-BSR is significantly slower than Roary. If used with TBLASTN, this wouldn't be surprising to me. However, this may not have been an apples to apples comparison, as Roary uses BLASTP while LS-BSR is performing 6 frame translations on each genome. Another difference is that LS-BSR uses FASTA files and Roary uses GFF files. We predict coding regions with Prodigal, so that step is part of the pipeline and should be part of the comparison. Running Prokka on genomes described in the Roary paper (see below) took between 5-12 minutes per genome to annotate (average was 7.2m). Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop. Total system time to run all annotations was 1423 minutes for 184 genomes.
 
 As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes. I ran these through LS-BSR with the following command:
 
@@ -46,10 +49,15 @@ real	12m3.947s
 user	20m25.183s  
 sys	2m15.665s  
 
-Pan-genome size = 5813
-Core-genome size = 4442  
+Pan-genome size = 5813  
+Core-genome size = 4442   
 
-The pan-genome was much larger with LS-BSR than with Roary, although the number of core genes was comparable.
+The pan-genome was much larger with LS-BSR than with Roary, although the number of core genes was comparable. I also ran LS-BSR, using CD-HIT and TBLASTN for a more direct comparison:
+
+`time ls_bsr.py -d 184_genomes/ -b tblastn -p 8 -c cd-hit -x cdhit_tblastn`  
+
+**Thoughts on issue 2**
+Time comparisons are much closer than what was reported in the Roary manuscript. On-going development of LS-BSR will focus on reducing the time even further.
 
 **An analysis against a larger set of genomes**  
 To test the ability to process a larger number of genomes, we downloaded all E. coli genome assemblies and filtered those out that failed several internal quality filters, leaving us with 4279 genomes. First they were processed with LS-BSR with the following command:  
@@ -58,6 +66,8 @@ To test the ability to process a larger number of genomes, we downloaded all E. 
 real    1108m37.443s  
 user    4813m54.304s  
 sys     142m45.962s  
+
+For comparison, we also ran Roary, first by generating gff files
 
 **Conclusion**  
 
