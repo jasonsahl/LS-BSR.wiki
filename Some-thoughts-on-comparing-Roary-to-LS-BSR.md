@@ -16,7 +16,7 @@ I ran LS-BSR using all 3 clustering methods in conjunction with BLAT and TBLASTN
 [[images/BSR.png]]
 
 I also ran Roary (v 3.11.0) with the following parameters:  
-    roary -o roary_out -f . -cd 100 gffs/*gff -p 4  
+    `roary -o roary_out -f . -cd 100 gffs/*gff -p 4  `
 For time comparisons, LS-BSR was run the following way:  
     ls_bsr.py -d genomes_for_BSR/ -b blat -p 4 -c usearch -x lsbsr  
 The time comparisons between pipelines showed that Roary did run faster:
