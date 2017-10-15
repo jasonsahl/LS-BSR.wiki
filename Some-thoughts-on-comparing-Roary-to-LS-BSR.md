@@ -64,7 +64,7 @@ Pan-genome size = 11701
 Core-genome size = 4543  
 
 **Thoughts on issue 2**
-Time comparisons are much closer than what was reported in the Roary manuscript. Roary uses proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches are much slower.  However, when comparing times between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available.
+Time comparisons are much closer than what was reported in the Roary manuscript. Roary uses proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches are much slower.  However, when comparing times between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available.  
 
 **An analysis against a larger set of genomes**  
 To test the ability to process a larger number of genomes, we downloaded all E. coli genome assemblies and filtered those out that failed several internal quality filters, leaving us with 4279 genomes. First they were processed with LS-BSR with the following command:  
