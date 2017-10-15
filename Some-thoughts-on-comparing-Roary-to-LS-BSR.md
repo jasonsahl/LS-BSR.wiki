@@ -54,10 +54,17 @@ Core-genome size = 4442
 
 The pan-genome was much larger with LS-BSR than with Roary, although the number of core genes was comparable. I also ran LS-BSR, using CD-HIT and TBLASTN for a more direct comparison:
 
-`time ls_bsr.py -d 184_genomes/ -b tblastn -p 8 -c cd-hit -x cdhit_tblastn`  
+`time ls_bsr.py -d 184_genomes/ -b tblastn -p 8 -c cd-hit -x cdhit_tblastn`
+
+real	403m45.401s  
+user	1598m31.095s  
+sys	2m11.000s  
+
+Pan-genome size = 11701  
+Core-genome size = 4543  
 
 **Thoughts on issue 2**
-Time comparisons are much closer than what was reported in the Roary manuscript. On-going development of LS-BSR will focus on reducing the time even further.
+Time comparisons are much closer than what was reported in the Roary manuscript. Roary uses proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches are much slower.  However, when comparing times between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available.
 
 **An analysis against a larger set of genomes**  
 To test the ability to process a larger number of genomes, we downloaded all E. coli genome assemblies and filtered those out that failed several internal quality filters, leaving us with 4279 genomes. First they were processed with LS-BSR with the following command:  
@@ -70,7 +77,14 @@ sys     142m45.962s
 For comparison, we also ran Roary, first by generating gff files
 
 **Conclusion**  
+There are differences between pipelines that need to be understood before choosing one for a specific project:  
+1. LS-BSR provides BSR values and Roary provides presence/absence values. LS-BSR provides a user the flexibility to change thresholds when comparing genes between bacterial groups  
+2. Since Roary uses GFF files, functional information for differences between genes is integrated into the output, which can be useful
+3. LS-BSR has integrated coding region prediction, which may not be as thorough as Prokka, but can result in less up front time requirements
+4. For diagnostics, use of nucleotides may be more useful than proteins for finding differences between groups. For functional differences between groups, proteins are more useful.
+5. Roary is highly dependent on annotation for pan-genomic comparisons. LS-BSR uses coding region prediction, but then aligns the region back against the entire genome to calculate the BSR. This ensures that differences in annotation are substantiated against the raw genome. This is one of the reasons that LS-BSR is much slower when using TBLASTN alignments
 
+ 
 
 
 
