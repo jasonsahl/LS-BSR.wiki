@@ -24,7 +24,7 @@ In general, LS-BSR found 1 extra core gene compared to Roary and one less pan ge
 **Thoughts on issue 1**  
 Differences were observed in LS-BSR using different clustering methods and aligners, although the extent of the issue using updated clustering methods and LS-BSR source code has resulted in improved results compared to the overclustering problem by USEARCH reported in the Roary manuscript.  
 
-2. **LS-BSR is significantly slower than Roary***. Table 2  in the Roary paper demonstrates that LS-BSR is significantly slower than Roary. If used with TBLASTN, this wouldn't be surprising to me. However, this may not have been an apples to apples comparison, as Roary uses BLASTP while TBLASTN is performing 6 frame translations on each genome. Another difference is that LS-BSR uses FASTA files and Roary uses GFF files. We predict coding regions with Prodigal, so that step is part of the pipeline and should be part of the comparison. Running Prokka on 184 Salmonella genomes described below took between 5-12 minutes per genome to annotate (average was 7.2m). Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop. Total system time to run all annotations was 1423 minutes for 184 genomes; this was performed by adding the real time taken for each job and summing all values.  
+2. **LS-BSR is significantly slower than Roary**. Table 2  in the Roary paper demonstrates that LS-BSR is significantly slower than Roary. If used with TBLASTN, this wouldn't be surprising to me. However, this may not have been an apples to apples comparison, as Roary uses BLASTP while TBLASTN is performing 6 frame translations on each genome. Another difference is that LS-BSR uses FASTA files and Roary uses GFF files. We predict coding regions with Prodigal, so that step is part of the pipeline and should be part of the comparison. Running Prokka on 184 Salmonella genomes described below took between 5-12 minutes per genome to annotate (average was 7.2m). Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop. Total system time to run all annotations was 1423 minutes for 184 genomes; this was performed by adding the real time taken for each job and summing all values.  
 
 As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes. I ran these through LS-BSR with the following command:  
 
@@ -53,7 +53,7 @@ sys     0m45.024s
 Pan-genome size = 11733  
 Core-genome size = 4546  
 
-**Thoughts on issue 2**
+**Thoughts on issue 2**  
 Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was just to demonstrate that new implementations of LS-BSR are not significantly slower than Roary, and may be faster depending on the method used.    
 
 **3. An analysis against a larger set of genomes**  
