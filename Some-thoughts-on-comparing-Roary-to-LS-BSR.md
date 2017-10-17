@@ -52,16 +52,10 @@ sys	2m15.665s
 Pan-genome size = 5813  
 Core-genome size = 4442   
 
-The pan-genome was much larger with LS-BSR than with Roary, although the number of core genes was comparable. I also ran LS-BSR, using CD-HIT and TBLASTN for a more direct comparison:
+The pan-genome was much larger with LS-BSR than with Roary, although the number of core genes was comparable. I also ran LS-BSR, using CD-HIT and DIAMOND, which uses peptides, for a more direct comparison:
 
-`time ls_bsr.py -d 184_genomes/ -b tblastn -p 8 -c cd-hit -x cdhit_tblastn`
+`time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`
 
-real	403m45.401s  
-user	1598m31.095s  
-sys	2m11.000s  
-
-Pan-genome size = 11701  
-Core-genome size = 4543  
 
 **Thoughts on issue 2**
 Time comparisons are much closer than what was reported in the Roary manuscript. Roary uses proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches are much slower.  However, when comparing times between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available.  
