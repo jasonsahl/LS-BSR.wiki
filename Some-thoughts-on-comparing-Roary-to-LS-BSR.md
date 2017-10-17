@@ -55,20 +55,25 @@ Core-genome size = 4442
 The pan-genome was much larger with LS-BSR than with Roary, although the number of core genes was comparable. I also ran LS-BSR, using CD-HIT and DIAMOND, which uses peptides, for a more direct comparison:
 
 `time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`
+real    9m4.060s  
+user    47m19.116s  
+sys     0m45.024s  
 
+Pan-genome size = 11733  
+Core-genome size = 4546  
 
 **Thoughts on issue 2**
-Time comparisons are much closer than what was reported in the Roary manuscript. Roary uses proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches are much slower.  However, when comparing times between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available.  
+Time comparisons are much closer than what was reported in the Roary manuscript. Roary uses proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. If using Diamond in conjunction with CD-HIT for clustering, LS-BSR ran faster than Roary. Additionally, when comparing times between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done in LS-BSR, could also be considered in a direct comparison.  
 
 **An analysis against a larger set of genomes**  
 To test the ability to process a larger number of genomes, we downloaded all E. coli genome assemblies and filtered those out that failed several internal quality filters, leaving us with 4279 genomes. First they were processed with LS-BSR with the following command:  
-`time ls_bsr.py -d ../clean -b blat -c usearch -p 8 -x clean_ecoli`   
+`time python /common/contrib/tools/LS-BSR/ls_bsr.py -d ../clean -b diamond -c cd-hit -p 8 -x clean_ecoli`   
 
-real    1108m37.443s  
-user    4813m54.304s  
-sys     142m45.962s  
+For comparison, we also ran Roary, first by generating gff files, which took an average of 3.2m and a total time of 13,606m. Roary was then run with the following command:
 
-For comparison, we also ran Roary, first by generating gff files
+`time roary -o roary_out -f . -cd 100 ../gffs/*gff -p 8`
+
+
 
 **Conclusion**  
 There are differences between pipelines that need to be understood before choosing one for a specific project:  
