@@ -46,7 +46,7 @@ Core-genome size = 4442
 
 The pan-genome was much larger with LS-BSR than with Roary, although the number of core genes was comparable. I also ran LS-BSR using CD-HIT and DIAMOND, which uses peptides on annotations instead of genomes, for a more appropriate comparison:
 
-`time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`
+`time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`  
 real    9m4.060s  
 user    47m19.116s  
 sys     0m45.024s  
