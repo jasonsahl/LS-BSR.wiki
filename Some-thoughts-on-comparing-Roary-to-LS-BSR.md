@@ -17,7 +17,7 @@ I ran LS-BSR using all 3 clustering methods in conjunction with all aligners. In
 Roary was run (v 3.11.0) with the following parameters:  
 `time roary -o roary_out -f . -cd 100 gffs/*gff -p 4`  
 
-The time comparisons between pipelines showed that Roary did run faster than any combination of LS-BSR. In general, LS-BSR found 1 extra core gene compared to Roary and one less pan gene. Roary didn't produce the pangenome fasta file, so I wasn't able to investigate why these small differences were observed.  
+The time comparisons between pipelines showed that Roary did run faster than any combination of LS-BSR. In general, LS-BSR found 1 extra core gene compared to Roary and one less pan gene. 
 
 **Thoughts on issue 1**  
 Differences were observed in LS-BSR using different clustering methods and aligners, although the extent of the issue using updated clustering methods and LS-BSR source code has resulted in improved results compared to the USEARCH overclustering problem reported in the Roary manuscript.  
@@ -74,7 +74,7 @@ sys	127m54.015s
 Pan-genome size = 25334  
 Core-genome size = 87  
 
-Here, the pan-genome size is much larger using Roary.  
+Here, the pan-genome size is much larger using Roary. LS-BSR finished ~80% faster than Roary.
 
 **Conclusion**  
 There are differences between pipelines that need to be understood before choosing one for a specific project:    
