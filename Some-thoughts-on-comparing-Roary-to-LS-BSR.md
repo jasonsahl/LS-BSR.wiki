@@ -25,7 +25,7 @@ Differences were observed in LS-BSR using different clustering methods and align
 2. **LS-BSR is significantly slower than Roary**. Table 2 in the Roary paper demonstrates that LS-BSR is significantly slower than Roary. If used with TBLASTN, this wouldn't be surprising to me. However, this may not have been an apples to apples comparison, as Roary uses BLASTP while TBLASTN performs 6 frame translations on each genome. Another difference is that LS-BSR uses FASTA files and Roary uses GFF files. LS-BSR predicts coding regions with Prodigal, so that step is part of the pipeline and should be part of the time comparison. Running Prokka on 184 Salmonella genomes described below took between 5-12 minutes per genome to annotate (average was 7.2m). Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop. Total system time to run all annotations was 1423 minutes for 184 genomes; this was performed by adding the real time taken for each job and summing all values. Prokka was run with the following command:  
 `time prokka --outdir $name.prokka --prefix $name --locustag $name --genus Salmonella --species enterica --usegenus --force $name'  
 
-As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes (files/sra_ids.txt). I ran these through LS-BSR with the following command:  
+As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes (https://gist.github.com/jasonsahl/d61b3c6762ca43080bb666c63c255c42). I ran these through LS-BSR with the following command:  
 
 `time ls_bsr.py -d fasta_files -b blat -c usearch -p 8 -x bsr_results`  
 real	14m45.806s  
@@ -53,30 +53,38 @@ Pan-genome size = 11733
 Core-genome size = 4546  
 
 **Thoughts on issue 2**  
-Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was just to demonstrate that new implementations of LS-BSR are not significantly slower than Roary, and may be faster depending on the method used.    
+Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done as a post-pipeline method in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was to demonstrate that new implementations of LS-BSR are not significantly slower than Roary, and may be faster depending on the method used.    
 
 **3. An analysis against a larger set of genomes**  
-To test the ability/time to process a larger number of genomes, we downloaded all S. aureus genome assemblies and filtered those out that failed several internal quality filters, leaving us with 2808 genomes. First they were processed with LS-BSR with the following command in LS-BSR:  
+To test the ability/time to process a larger number of genomes, we downloaded all S. aureus genome assemblies and filtered those out that failed several internal quality filters, leaving us with 2808 genomes (https://gist.github.com/jasonsahl/024fcc941fe940ff183b55b9dc1b8c5c). First they were analyzed with LS-BSR with the following command in LS-BSR:  
 `time ls_bsr.py -d ../genomes/ -c cd-hit -b diamond -p 8 -x Sa_diamond_cdhit`   
 real	179m9.172s  
 user	789m42.263s  
 sys	16m2.243s  
+Pan-genome size = 13175  
+Core-genome size = 215  
 
-For comparison, we also ran Roary, first by generating gff files, which took an average of X.Xm and a total time of 
-XXXXXm. Roary was then run with the following command:
+For comparison, we also ran Roary, first by generating gff files, which took an average of 2.5m and a total time of 
+6912m (115h). Roary was then run with the following command:
 
 `time roary -o roary_out -p 8 -f . -cd 100 ../gffs/*gff`  
 real	849m44.227s  
 user	2367m4.150s  
 sys	127m54.015s  
+Pan-genome size = 25334  
+Core-genome size = 87  
+
+Here, the pan-genome size is much larger using Roary.  
 
 **Conclusion**  
-There are differences between pipelines that need to be understood before choosing one for a specific project:  
-1. LS-BSR provides BSR values and Roary provides presence/absence values. LS-BSR provides a user the flexibility to change thresholds when comparing genes between bacterial groups, while Roary output is perhaps more straightforward to understand  
+There are differences between pipelines that need to be understood before choosing one for a specific project:    
+1. LS-BSR provides BSR values and Roary provides presence/absence values. LS-BSR provides a user the flexibility to change thresholds when comparing genes between bacterial groups, while Roary output is perhaps more straightforward to interpret    
 2. Since Roary uses GFF files, functional information for differences between genes is integrated into the output, which can be useful  
 3. LS-BSR has integrated coding region prediction, which may not be as thorough as Prokka, but can result in less up front time requirements  
 4. For diagnostics, use of nucleotides may be more useful than proteins for finding differences between groups. For functional differences between groups, proteins are more useful. Single base deletions can cause large differences in proteins, but negligible differences in nucleotides  
-5. Roary is highly dependent on annotation for pan-genomic comparisons. LS-BSR uses coding region prediction, but then aligns the region back against the entire genome to calculate the BSR. This ensures that differences in annotation are substantiated against the raw genome. This is one of the reasons that LS-BSR is much slower when using TBLASTN alignments.  However, LS-BSR now can use blastp and Diamond to compare peptides against gene predictions, which improves the speed, but may reduce the accuracy.
+5. Roary is highly dependent on annotation for pan-genomic comparisons. LS-BSR uses coding region prediction, but then aligns the region back against the entire genome to calculate the BSR. This ensures that differences in annotation are substantiated against the raw genome. This is one of the reasons that LS-BSR is much slower when using TBLASTN alignments.  However, LS-BSR now can use blastp and Diamond to compare peptides against gene predictions, which improves the speed, but may reduce the accuracy.  
+
+Overall, the current LS-BSR implementation is not slower than Roary and may be faster depending on the dataset analyzed.  Furthermore, perhaps the claim that Roary is more accurate is substantiated, although this is still calculated on one manufactured dataset and will need to be tested with datasets with increased amounts of complexity.  
 
  
 
