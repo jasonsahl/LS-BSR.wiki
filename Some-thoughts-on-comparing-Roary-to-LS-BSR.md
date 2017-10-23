@@ -57,12 +57,19 @@ Core-genome size = 4546
 Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was just to demonstrate that new implementations of LS-BSR are not significantly slower than Roary, and may be faster depending on the method used.    
 
 **3. An analysis against a larger set of genomes**  
-To test the ability/time to process a larger number of genomes, we downloaded all E. coli genome assemblies and filtered those out that failed several internal quality filters, leaving us with 4279 genomes. First they were processed with LS-BSR with the following command in LS-BSR:  
-`time python /common/contrib/tools/LS-BSR/ls_bsr.py -d ../clean -b diamond -c cd-hit -p 8 -x clean_ecoli`   
+To test the ability/time to process a larger number of genomes, we downloaded all S. aureus genome assemblies and filtered those out that failed several internal quality filters, leaving us with 2808 genomes. First they were processed with LS-BSR with the following command in LS-BSR:  
+`time ls_bsr.py -d ../genomes/ -c cd-hit -b diamond -p 8 -x Sa_diamond_cdhit`   
+real	179m9.172s  
+user	789m42.263s  
+sys	16m2.243s  
 
-For comparison, we also ran Roary, first by generating gff files, which took an average of 3.2m and a total time of 13,606m. Roary was then run with the following command:
+For comparison, we also ran Roary, first by generating gff files, which took an average of X.Xm and a total time of 
+XXXXXm. Roary was then run with the following command:
 
-`time roary -o roary_out -f . -cd 100 ../gffs/*gff -p 8`  
+`time roary -o roary_out -p 8 -f . -cd 100 ../gffs/*gff`  
+real	849m44.227s  
+user	2367m4.150s  
+sys	127m54.015s  
 
 **Conclusion**  
 There are differences between pipelines that need to be understood before choosing one for a specific project:  
