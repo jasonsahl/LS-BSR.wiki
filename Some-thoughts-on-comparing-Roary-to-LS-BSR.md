@@ -19,12 +19,15 @@ Roary was run (v 3.11.0) with the following parameters:
 
 The time comparisons between pipelines showed that Roary did run faster than any combination of LS-BSR. In general, LS-BSR found 1 extra core gene compared to Roary and one less pan gene. I re-ran Roary to force the creation of the pan_genome_reference.fa file:
 
-`roary -o roary_out -f . -cd 100 gffs/*gff -p 4 -e -n -s`  
+`roary -o roary_out -f . -cd 100 gffs/*gff -p 4 -e`  
+Using this method took significantly longer:  
 
-However, there were only 1012 genes in this FASTA file:  
-`$ grep -c ">" pan_genome_reference.fa`  
-`$ 1012`  
-All 1012 of these had a match in LS-BSR peptides. However, without knowing the identity of the remaining 5 peptides, I am unsure why they weren't identified.  
+real	2m18.592s  
+user	6m16.162s  
+sys	0m43.301s  
+
+One of the proteins had 2 AA mismatches to the cluster produced by LS-BSR, which likely explains the differences in pan-genome numbers. 
+
 
 **Thoughts on issue 1**  
 Differences were observed in LS-BSR using different clustering methods and aligners, although the extent of the issue using updated clustering methods and LS-BSR source code has resulted in improved results compared to the USEARCH overclustering problem reported in the Roary manuscript.  
