@@ -15,19 +15,17 @@ I ran LS-BSR using all 3 clustering methods in conjunction with all aligners. In
 [[images/BSR.png]]
 
 Roary was run (v 3.11.0) with the following parameters:  
-`time roary -o roary_out -f . -cd 100 gffs/*gff -p 4`  
+`time roary -o roary_out -f . -cd 100 -p 4 gffs/*gff`  
 
 The time comparisons between pipelines showed that Roary did run faster than any combination of LS-BSR. In general, LS-BSR found 1 extra core gene compared to Roary and one less pan gene. I re-ran Roary to force the creation of the pan_genome_reference.fa file:
 
-`roary -o roary_out -f . -cd 100 gffs/*gff -p 4 -e`  
+`roary -o roary_out -f . -cd 100 -p 4 -e gffs/*gff`  
 Using this method took significantly longer:  
-
 real	2m18.592s  
 user	6m16.162s  
 sys	0m43.301s  
 
-One of the proteins had 2 AA mismatches to the cluster produced by LS-BSR, which likely explains the differences in pan-genome numbers. 
-
+One of the proteins had 2 AA mismatches to the centroid produced by LS-BSR, which likely explains the differences in pan-genome numbers. Overall, such a small difference on a clustering of very similar proteins doesn't suggest that Roary is demonstrating enhanced accuracy.  
 
 **Thoughts on issue 1**  
 Differences were observed in LS-BSR using different clustering methods and aligners, although the extent of the issue using updated clustering methods and LS-BSR source code has resulted in improved results compared to the USEARCH overclustering problem reported in the Roary manuscript.  
@@ -62,6 +60,9 @@ sys     0m45.024s
 Pan-genome size = 11733  
 Core-genome size = 4546  
 
+To force the creation of the pan-genome file, I re-ran Roary with the following command:
+`time roary -o roary_out -f . -cd 100 -p 8 -e -s ../gffs/*gff`  
+
 **Thoughts on issue 2**  
 Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done as a post-pipeline method in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was to demonstrate that new implementations of LS-BSR are not significantly slower than Roary, and may be faster depending on the method used.    
 
@@ -94,7 +95,7 @@ There are differences between pipelines that need to be understood before choosi
 4. For diagnostics, use of nucleotides may be more useful than proteins for finding differences between groups. For functional differences between groups, proteins are more useful. Single base deletions can cause large differences in proteins, but negligible differences in nucleotides  
 5. Roary is highly dependent on annotation for pan-genomic comparisons. LS-BSR uses coding region prediction, but then aligns the region back against the entire genome to calculate the BSR. This ensures that differences in annotation are substantiated against the raw genome. This is one of the reasons that LS-BSR is much slower when using TBLASTN alignments.  However, LS-BSR now can use blastp and Diamond to compare peptides against gene predictions, which improves the speed, but may reduce the accuracy.  
 
-Overall, the current LS-BSR implementation is not slower than Roary and may be faster depending on the dataset analyzed.  Furthermore, perhaps the claim that Roary is more accurate is substantiated, although this is still calculated on one manufactured dataset and will need to be tested with datasets with increased amounts of complexity.  
+Overall, the current LS-BSR implementation is not slower than Roary and may be faster depending on the dataset analyzed.  Furthermore, the claim that Roary is more accurate than LS-BSR is questionable as it is based on one manufactured dataset and seems to be the result of one event of clustering highly similar proteins.    
 
  
 
