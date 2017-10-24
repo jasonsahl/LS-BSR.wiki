@@ -24,6 +24,7 @@ The time comparisons between pipelines showed that Roary did run faster than any
 However, there were only 1012 genes in this FASTA file:  
 `$ grep -c ">" pan_genome_reference.fa`  
 `$ 1012`  
+All 1012 of these had a match in LS-BSR peptides. However, without knowing the identity of the remaining 5 peptides, I am unsure why they weren't identified.  
 
 **Thoughts on issue 1**  
 Differences were observed in LS-BSR using different clustering methods and aligners, although the extent of the issue using updated clustering methods and LS-BSR source code has resulted in improved results compared to the USEARCH overclustering problem reported in the Roary manuscript.  
