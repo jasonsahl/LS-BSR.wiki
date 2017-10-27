@@ -10,7 +10,7 @@ BLAST+: 2.4.0+
 Prodigal: V2.6.0  
 Diamond: v0.9.10.111  
 
-I ran LS-BSR using all 3 clustering methods in conjunction with all aligners. In all cases, the results were better than what was described in the Roary paper, although the pan/core genome numbers didn't match exactly with what was reported by Roary. 
+I ran LS-BSR using all 3 clustering methods in conjunction with all aligners. In all cases, the results were better than what was described in the Roary paper, although the pan/core genome numbers didn't match exactly with what was reported by Roary. VSEARCH returned a smaller pan-genome than the other clustering methods.
 
 [[images/BSR.png]]
 
@@ -30,7 +30,7 @@ One of the proteins had 2 AA mismatches to the centroid produced by LS-BSR, whic
 **Thoughts on issue 1**  
 Differences were observed in LS-BSR using different clustering methods and aligners, although the extent of the issue using updated clustering methods and LS-BSR source code has resulted in improved results compared to the USEARCH overclustering problem reported in the Roary manuscript.  
 
-2. **LS-BSR is significantly slower than Roary**. Table 2 in the Roary paper demonstrates that LS-BSR is significantly slower than Roary. If used with TBLASTN, this wouldn't be surprising to me. However, this may not have been an apples to apples comparison, as Roary uses BLASTP while TBLASTN performs 6 frame translations on each genome. Another difference is that LS-BSR uses FASTA files and Roary uses GFF files. LS-BSR predicts coding regions with Prodigal, so that step is part of the pipeline and should be part of the time comparison. Running Prokka on 184 Salmonella genomes described below took between 5-12 minutes per genome to annotate (average was 7.2m). Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop. Total system time to run all annotations was 1423 minutes for 184 genomes; this was performed by adding the real time taken for each job and summing all values. Prokka was run with the following command:  
+2. **LS-BSR is significantly slower than Roary**. Table 2 in the Roary paper demonstrates that LS-BSR is significantly slower than Roary. If LS-BSR is used with TBLASTN, this wouldn't be surprising to me as TBLASTN performs 6 frame translations on each genome while Roary uses BLASTP. Additionally, the comparison of LS-BSR and Roary may not have been an apples to apples comparison as LS-BSR uses FASTA files (not annotated) and Roary uses GFF files. LS-BSR predicts coding regions with Prodigal, so that step is part of the pipeline and should be part of the time comparison. Roary requires gff files which means that genomes must be previously annotated (e.g using Prokka): annotations are not always publicly available. Running Prokka on 184 Salmonella genomes described below took between 5-12 minutes per genome to annotate (average was 7.2m). Running this on a cluster still took a significant amount of time and would be much worse on a single machine/laptop. Total system time to run all annotations was 1423 minutes for 184 genomes; this was performed by adding the real time taken for each job and summing all values. Prokka was run with the following command:  
 `time prokka --outdir $name.prokka --prefix $name --locustag $name --genus Salmonella --species enterica --usegenus --force $name'  
 
 As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes (https://gist.github.com/jasonsahl/d61b3c6762ca43080bb666c63c255c42). I ran these through LS-BSR with the following command:  
@@ -51,7 +51,7 @@ sys	2m15.665s
 Pan-genome size = 5813  
 Core-genome size = 4442   
 
-I also ran LS-BSR using CD-HIT and DIAMOND, which uses peptides on annotations instead of genomes, for a more appropriate comparison:
+I also ran LS-BSR using CD-HIT and DIAMOND, which uses peptides on gene predictions (from Prodigal) instead of genomes, for a more appropriate comparison:
 
 `time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`  
 real    8m29.628s  
