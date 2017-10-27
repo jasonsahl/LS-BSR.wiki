@@ -48,9 +48,9 @@ real	12m3.947s
 user	20m25.183s  
 sys	2m15.665s  
 Pan-genome size = 5813  
-Core-genome size = 4442   
+Core-genome size = 4442  
+ 
 I also ran LS-BSR using CD-HIT and DIAMOND, which uses peptides on gene predictions (from Prodigal) instead of genomes, for a more appropriate comparison:  
-
 `time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`  
 real    8m29.628s  
 user    44m41.895s  
