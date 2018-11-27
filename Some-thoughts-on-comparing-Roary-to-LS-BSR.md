@@ -36,11 +36,11 @@ Differences were observed in LS-BSR using different clustering methods and align
 As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes (https://gist.github.com/jasonsahl/d61b3c6762ca43080bb666c63c255c42). I ran these through LS-BSR with the following command:  
 
 `time ls_bsr.py -d fasta_files -b blat -c usearch -p 8 -x bsr_results`  
-real	9m6.234s  
-user	41m0.461s  
-sys	0m48.721s  
-Pan-genome size = 5659    
-Core-genome size = 4552      
+real	10m33.80s  
+user	2596.67s  
+sys	55.65s  
+Pan-genome size = 5869    
+Core-genome size = 4516      
 
 I then ran Roary with the following command:  
 `time roary -o roary_out -f . -cd 100 gffs/*gff -p 8`  
