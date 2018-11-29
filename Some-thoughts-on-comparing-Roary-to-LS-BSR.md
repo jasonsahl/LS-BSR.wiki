@@ -77,8 +77,8 @@ For comparison, we also ran Roary, first by generating gff files, which took an 
 real	849m44.227s  
 user	2367m4.150s  
 sys	127m54.015s  
-Pan-genome size = 25148  
-Core-genome size = 90  
+Pan-genome size = 24697  
+Core-genome size = 102  
 
 Here, the pan-genome size is much larger using Roary. LS-BSR finished ~80% faster than Roary. The small strict core genome likely represents variable quality in some portion of the genome assemblies.  
 
