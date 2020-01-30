@@ -2,13 +2,13 @@ When the Roary paper (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4817141/) cam
 
 **Concern 1: LS-BSR overclusters sequences**. In Table 1 of the Roary manuscript, the results clearly show that the USEARCH method in LS-BSR seems to overcluster simulated genome datasets. Without knowing which version of USEARCH was used, it's hard to reproduce these results, although USEARCH is the likely culprit. Also, LS-BSR has changed substantially since this test. I tested the most recent implementation of LS-BSR to see if this is a lingering problem or has been resolved with software updates. I received the 12 simulated genomes in the Roary paper from the authors. The following tests were performed with the following software versions:  
 
-USEARCH: v10.0.240_i86linux32  
+MMseqsv2: 10.6d92c  
 BLAT: v.36x2  
-VSEARCH: vsearch v2.5.0_linux_x86_64  
-CD-HIT: v4.6.1  
-BLAST+: 2.4.0+  
-Prodigal: V2.6.0  
-Diamond: v0.9.10.111  
+VSEARCH: v2.13.6_linux_x86_64  
+CD-HIT: v4.8.1  
+BLAST+: 2.9.0+  
+Prodigal: V2.6.3  
+Diamond: v0.9.24.125  
 
 I ran LS-BSR using all 3 clustering methods in conjunction with all aligners. In all cases, the results were better than what was described in the Roary paper, although the pan/core genome numbers didn't match exactly with what was reported by Roary. VSEARCH returned a smaller pan-genome than the other clustering methods.  
 
