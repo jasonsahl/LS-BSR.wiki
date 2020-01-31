@@ -23,7 +23,7 @@ real	2m18.592s
 user	6m16.162s  
 sys	0m43.301s  
 
-One of the proteins had 2 AA mismatches to the centroid produced by LS-BSR, which likely explains the differences in pan-genome numbers. Overall, such a small difference on a clustering of very similar proteins doesn't suggest that Roary is demonstrating significantly-enhanced accuracy.  
+One of the proteins had 2 AA mismatches to the centroid produced by LS-BSR, which likely explains the differences in pan-genome numbers. Overall, such a small difference on a clustering of very similar proteins doesn't suggest that Roary is demonstrating significantly-enhanced accuracy. The Roary results using the tested version differs than what is reported in the publication.
 
 We also ran a couple of other pangenome tools, Pirate (v) and Panaroo (v0.1.0):  
 
