@@ -62,11 +62,11 @@ Pan-genome size = 6143
 Core-genome size = 4522  
 
 For comparison, I also ran PIRATE and Panaroo on the same dataset:  
--For PIRATE, the command was:  
-`PIRATE -t 8 -i ../gffs/`
+-For PIRATE, the command was:    
+`PIRATE -t 8 -i ../gffs/`  
 system = 9m19s  
-Pan-genome size = 5761
-Core-genome size = 4521 (>90%)
+Pan-genome size = 5761  
+Core-genome size = 4521 (>90%)  
 
 -For Panaroo, the command was:  
 `panaroo -i ../gffs/*gff -t 8 -o .`  
