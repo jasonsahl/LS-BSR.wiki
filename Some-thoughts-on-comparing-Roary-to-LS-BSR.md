@@ -30,6 +30,9 @@ We also ran a couple of other pangenome tools, Pirate (v) and Panaroo (v0.1.0):
 Panaroo was run with the following command:  
 `time panaroo -i gff_files/*gff -o panaroo_output -t 4 --mode relaxed`  
 
+PIRATE was run with the following command:  
+`time PIRATE -i gff_files/ -t 4`
+
 Results of this analysis are shown here:  
 [[images/BSR.png]]
 
