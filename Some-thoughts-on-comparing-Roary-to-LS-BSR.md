@@ -12,8 +12,6 @@ Diamond: v0.9.24.125
 
 I ran LS-BSR using all 3 clustering methods in conjunction with all aligners. In all cases, the results were better than what was described in the Roary paper, although the pan/core genome numbers didn't match exactly with what was reported by Roary. VSEARCH returned a smaller pan-genome than the other clustering methods.  
 
-[[images/BSR.png]]
-
 Roary was run (v 3.13.0) with the following parameters:  
 `time roary -o roary_out -f . -cd 100 -p 4 gffs/*gff`  
 
@@ -25,7 +23,15 @@ real	2m18.592s
 user	6m16.162s  
 sys	0m43.301s  
 
-One of the proteins had 2 AA mismatches to the centroid produced by LS-BSR, which likely explains the differences in pan-genome numbers. Overall, such a small difference on a clustering of very similar proteins doesn't suggest that Roary is demonstrating significantly-enhanced accuracy.   
+One of the proteins had 2 AA mismatches to the centroid produced by LS-BSR, which likely explains the differences in pan-genome numbers. Overall, such a small difference on a clustering of very similar proteins doesn't suggest that Roary is demonstrating significantly-enhanced accuracy.  
+
+We also ran a couple of other pangenome tools, Pirate (v) and Panaroo (v0.1.0):  
+
+Panaroo was run with the following command:  
+`time panaroo -i gff_files/*gff -o panaroo_output -t 4 --mode relaxed`  
+
+Results of this analysis are shown here:  
+[[images/BSR.png]]
 
 **Thoughts on issue 1**  
 Differences were observed in LS-BSR using different clustering methods and aligners, although the extent of the issue using updated clustering methods and LS-BSR source code has resulted in improved results compared to the USEARCH overclustering problem reported in the Roary manuscript. USEARCH has been retired in the recent LS-BSR release in favor of MMseqs2. 
