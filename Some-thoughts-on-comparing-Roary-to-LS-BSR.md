@@ -13,11 +13,11 @@ Diamond: v0.9.24.125
 I ran LS-BSR using all 3 clustering methods in conjunction with all aligners. In all cases, the results were better than what was described in the Roary paper, although the pan/core genome numbers didn't match exactly with what was reported by Roary. VSEARCH returned a smaller pan-genome than the other clustering methods.  
 
 Roary was run (v 3.13.0) with the following parameters:  
-`time roary -o roary_out -f . -cd 100 -p 4 gffs/*gff`  
+`time roary -o roary_out -f . -cd 100 -p 4 gff_files/*gff`  
 
 The time comparisons between pipelines showed that Roary did run faster than any cluster/alignment combinations in LS-BSR. In general, LS-BSR found 1 extra core gene compared to Roary and one less pan gene. To investigate further, I re-ran Roary to force the creation of the pan_genome_reference.fa file (using -e flag):
 
-`roary -o roary_out -f . -cd 100 -p 4 -e gffs/*gff`  
+`roary -o roary_out -f . -cd 100 -p 4 -e gff_files/*gff`  
 Using this method took significantly longer:  
 real	2m18.592s  
 user	6m16.162s  
