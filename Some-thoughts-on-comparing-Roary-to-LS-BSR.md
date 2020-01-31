@@ -57,9 +57,9 @@ Core-genome size =
  
 I also ran LS-BSR using CD-HIT and DIAMOND, which uses peptides on gene predictions (from Prodigal) instead of genomes, for a more appropriate comparison to the function of Roary:  
 `time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`  
-system = 5m57.85s
-Pan-genome size = 6143
-Core-genome size = 4522
+system = 5m57.85s  
+Pan-genome size = 6143  
+Core-genome size = 4522  
 
 For comparison, I also ran PIRATE and Panaroo on the same dataset:  
 -For PIRATE, the command was:  
@@ -67,6 +67,12 @@ For comparison, I also ran PIRATE and Panaroo on the same dataset:
 system = 9m19s  
 Pan-genome size = 5761
 Core-genome size = 4521 (>90%)
+
+-For Panaroo, the command was:  
+`panaroo -i ../gffs/*gff -t 8 -o .`  
+system = 
+Pan-genome size = 
+Core-genome size = 4548
 
 **Thoughts on issue 2**  
 Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done as a post-pipeline method in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was to demonstrate that the new implementation of LS-BSR is not significantly slower than Roary, and may be faster depending on the method used.    
