@@ -80,8 +80,8 @@ Time comparisons are much closer than what was reported in the Roary manuscript.
 **Analysis 3 : A comparative analysis against a larger set of genomes**  
 To test the ability/time to process a larger number of genomes, we downloaded all S. aureus genome assemblies from GenBank and filtered those out that failed several internal quality filters, leaving us with 2799 genomes (https://gist.github.com/jasonsahl/024fcc941fe940ff183b55b9dc1b8c5c). First they were analyzed with LS-BSR with the following command in LS-BSR:  
 `time ls_bsr.py -d ../genomes/ -c cd-hit -b diamond -p 8 -x Sa_diamond_cdhit -z F`   
-system time = 4h8m12s
-Pan-genome size = 34942      
+system time = 4h8m12s  
+Pan-genome size = 34942        
 Core-genome size =     
 
 For comparison, we also ran Roary, first by generating gff files, which took an average of 2.5m and a total time of 
