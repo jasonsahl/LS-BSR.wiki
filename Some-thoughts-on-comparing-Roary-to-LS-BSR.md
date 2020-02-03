@@ -51,7 +51,7 @@ Core-genome size = 4664
 
 I then ran Roary with the following command:  
 `srun time roary -o roary_out -f . -cd 100 ../gffs/*gff -p 8`  
-system time = 16m9.78s
+system time = 9m38.84s
 Pan-genome size = 5932   
 Core-genome size = 4459 
  
@@ -64,7 +64,7 @@ Core-genome size = 4522
 For comparison, I also ran PIRATE and Panaroo on the same dataset:  
 -For PIRATE, the command was:    
 `PIRATE -t 8 -i ../gffs/`  
-system = 9m19s  
+system = 12m41.77s  
 Pan-genome size = 5761  
 Core-genome size = 4521 (>90%)  
 
