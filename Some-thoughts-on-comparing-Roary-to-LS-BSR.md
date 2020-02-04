@@ -50,32 +50,39 @@ Pan-genome size = 6110
 Core-genome size = 4664      
 
 I then ran Roary with the following command:  
-`time roary -o roary_out -f . -cd 100 gffs/*gff -p 8`  
-real	12m3.947s  
-user	20m25.183s  
-sys	2m15.665s  
-Pan-genome size = 5813  
-Core-genome size = 4442  
+`srun time roary -o roary_out -f . -cd 100 ../gffs/*gff -p 8`  
+system time = 9m38.84s
+Pan-genome size = 5932   
+Core-genome size = 4459 
  
 I also ran LS-BSR using CD-HIT and DIAMOND, which uses peptides on gene predictions (from Prodigal) instead of genomes, for a more appropriate comparison to the function of Roary:  
 `time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`  
-real    8m29.628s  
-user    44m41.895s  
-sys     0m41.868s  
-Pan-genome size = 5861  
-Core-genome size = 4427  
+system = 5m57.85s  
+Pan-genome size = 6143  
+Core-genome size = 4522  
+
+For comparison, I also ran PIRATE and Panaroo on the same dataset:  
+-For PIRATE, the command was:    
+`PIRATE -t 8 -i ../gffs/`  
+system = 12m41.77s  
+Pan-genome size = 5761  
+Core-genome size = 4521 (>90%)  
+
+-For Panaroo, the command was:  
+`panaroo -i ../gffs/*gff -t 8 -o .`  
+system = 6m5.57s  
+Pan-genome size = 4818   
+Core-genome size = 4548  
 
 **Thoughts on issue 2**  
-Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done as a post-pipeline method in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was to demonstrate that the new implementation of LS-BSR is not significantly slower than Roary, and may be faster depending on the method used.    
+Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. If using mmseqs2 with blat, LS-BSR is significantly faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done as a post-pipeline method in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was to demonstrate that the new implementation of LS-BSR is not significantly slower than Roary, and is typically faster.    
 
-**A comparative analysis against a larger set of genomes**  
-To test the ability/time to process a larger number of genomes, we downloaded all S. aureus genome assemblies from GenBank and filtered those out that failed several internal quality filters, leaving us with 2805 genomes (https://gist.github.com/jasonsahl/024fcc941fe940ff183b55b9dc1b8c5c). First they were analyzed with LS-BSR with the following command in LS-BSR:  
+**Analysis 3 : A comparative analysis against a larger set of genomes**  
+To test the ability/time to process a larger number of genomes, we downloaded all S. aureus genome assemblies from GenBank and filtered those out that failed several internal quality filters, leaving us with 2799 genomes (https://gist.github.com/jasonsahl/024fcc941fe940ff183b55b9dc1b8c5c). First they were analyzed with LS-BSR with the following command in LS-BSR:  
 `time ls_bsr.py -d ../genomes/ -c cd-hit -b diamond -p 8 -x Sa_diamond_cdhit -z F`   
-real	182m49.764s  
-user	768m6.593s  
-sys	16m25.607s  
-Pan-genome size = 33153    
-Core-genome size = 542    
+system time = 4h8m12s  
+Pan-genome size = 34942        
+Core-genome size =     
 
 For comparison, we also ran Roary, first by generating gff files, which took an average of 2.5m and a total time of 
 6912m (115h). Roary was then run with the following command:  
