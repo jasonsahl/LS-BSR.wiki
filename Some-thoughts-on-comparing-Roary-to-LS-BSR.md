@@ -45,34 +45,18 @@ Differences were observed in LS-BSR using different clustering methods and align
 As a direct comparison, we downloaded SRA data from the study described in the Roary paper (ERP001718). We assembled all genomes with SPAdes and removed a number of assemblies (n=16) with a very small assembly size. This left us with 184 S. enterica genomes (https://gist.github.com/jasonsahl/d61b3c6762ca43080bb666c63c255c42). I ran these through LS-BSR with the following command:  
 
 `time python ls_bsr.py -d fastas/ -b blat -c mmseqs -p 8 -x mmseqs_blat`  
-system time = 4m53.68s  
-Pan-genome size = 6110    
-Core-genome size = 4664      
-
-I then ran Roary with the following command:  
-`srun time roary -o roary_out -f . -cd 100 ../gffs/*gff -p 8`  
-system time = 9m38.84s
-Pan-genome size = 5932   
-Core-genome size = 4459 
+`time roary -o roary_out -f . -cd 100 ../gffs/*gff -p 8`  
  
 I also ran LS-BSR using CD-HIT and DIAMOND, which uses peptides on gene predictions (from Prodigal) instead of genomes, for a more appropriate comparison to the function of Roary:  
 `time ls_bsr.py -d fastas/ -b diamond -c cd-hit -p 8 -x diamond_cdhit`  
-system = 5m57.85s  
-Pan-genome size = 6143  
-Core-genome size = 4522  
 
 For comparison, I also ran PIRATE and Panaroo on the same dataset:  
 -For PIRATE, the command was:    
 `PIRATE -t 8 -i ../gffs/`  
-system = 12m41.77s  
-Pan-genome size = 5761  
-Core-genome size = 4521 (>90%)  
-
 -For Panaroo, the command was:  
 `panaroo -i ../gffs/*gff -t 8 -o .`  
-system = 6m5.57s  
-Pan-genome size = 4818   
-Core-genome size = 4548  
+
+[[images/issue2.png]]
 
 **Thoughts on issue 2**  
 Time comparisons are much closer than what was reported in the Roary manuscript. If using Diamond, a new addition to the pipeline, LS-BSR runs faster. If using mmseqs2 with blat, LS-BSR is significantly faster. Roary compares proteins, while LS-BSR uses can use both nucleotides and proteins, but protein searches using TBLASTN are much slower. When comparing time between pipelines, the up front time to run Prokka should be considered on genomes where the gff files are not already available. Time for annotation of coding regions after the pipeline, as is done as a post-pipeline method in LS-BSR, could also be considered in a direct time comparison. The point of this analysis was to demonstrate that the new implementation of LS-BSR is not significantly slower than Roary, and is typically faster.    
